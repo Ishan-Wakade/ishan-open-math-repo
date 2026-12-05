@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "slug": "demo-primes",
+  "lean_name": "DemoPrimes",
+  "title": "DEMO: there are arbitrarily large primes",
+  "kind": "demo",
+  "created": "2026-12-05T00:00:00Z",
+  "source": {"citation": "Euclid, Elements IX.20", "url": "", "statement_ref": "Proposition 20"},
+  "informal_statement": "For every natural number n there is a prime p with p >= n.",
+  "prior_art": {"checked_at": "2026-12-05", "venues": ["Mathlib"], "notes": "Known theorem (Nat.exists_infinite_primes). Present only to exercise the harness."},
+  "significance": "None. This is a fixture, not a research target."
+}

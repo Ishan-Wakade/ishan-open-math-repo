@@ -1,0 +1,17 @@
+{
+  "audit_sha256": "13464f8424242cbeee654316a8284e41c525c51abd7d68e685e96c0ff4849a5e",
+  "auditor": "independent statement-auditor agent (fresh context, did not write the statement), 2026-12-05",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "sanity_sha256": "95ab3a161a56b95d6c68452211580919b5e78ba5eeeb2be1e0699914447a215d",
+  "schema": 1,
+  "sealed_at": "2026-12-05T17:48:55Z",
+  "slug": "erdos-straus",
+  "statement_sha256": "e538572a45c07b6a29e258b006a22e5363801ae3918c06324a527f3555b5e62c",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "tripwire": {
+    "checked": 20,
+    "seconds": 61.5,
+    "status": "clear",
+    "tripped": []
+  }
+}

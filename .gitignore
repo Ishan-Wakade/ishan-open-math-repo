@@ -1,0 +1,7 @@
+.lake/
+__pycache__/
+*.pyc
+.omh/
+.omh-session.log
+.DS_Store
+*.tmp

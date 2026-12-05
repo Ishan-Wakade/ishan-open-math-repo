@@ -1,0 +1,67 @@
+name: gate
+
+# Authoritative rerun of the Lean gate on a clean machine. A local receipt says
+# "passed on the author's computer"; this says "passed from a fresh checkout".
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["lean/**", "problems/**", "omh/**", "tests/**", ".github/workflows/gate.yml"]
+  pull_request:
+    paths: ["lean/**", "problems/**", "omh/**", "tests/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  harness-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fast tests
+        run: cd tests && PYTHONPATH=.. python3 -m unittest test_harness -v
+      - name: Trusted files unchanged in pull requests
+        if: github.event_name == 'pull_request'
+        run: python3 -m omh ci-guard --base "origin/${{ github.base_ref }}"
+
+  lean-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Gate every problem that has a solution
+        run: |
+          status=0
+          for dir in problems/*/; do
+            slug=$(basename "$dir")
+            name=$(python3 -c "import json,sys; print(json.load(open('$dir/problem.json'))['lean_name'])")
+            if [ -f "$dir/SEAL.json" ] && [ -f "lean/OpenMath/$name/Solution.lean" ]; then
+              echo "::group::gate $slug"
+              python3 -m omh gate "$slug" --keep-failures || status=1
+              echo "::endgroup::"
+            fi
+          done
+          python3 -m omh status
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-receipts
+          path: problems/*/receipts/*.json
+          if-no-files-found: ignore

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "tasks": [
+    {
+      "changes": "The list fixes the true frontier: later tasks only need to treat the uncovered classes, and any identity that fails its check is a recorded error in the literature summary.",
+      "created": "2026-12-05T17:49:18Z",
+      "depends_on": [],
+      "first_experiment": "Write each known identity as an explicit (x, y, z) formula in n in problems/erdos-straus/notes/coverage.md and verify each one with exact rational arithmetic for 50 values of n.",
+      "id": "lit-known-coverage",
+      "kind": "literature",
+      "question": "Which residue classes of n are covered by explicit polynomial identities in Mordell ch. 30, Terzi and Elsholtz-Tao, and what exactly is the uncovered set modulo 840 and modulo 120120?",
+      "status": "open",
+      "stop_condition": "Stop when every identity found in the cited sources is listed and checked, with the uncovered classes enumerated.",
+      "title": "Collect known residue-class coverage",
+      "weight": 3.0
+    },
+    {
+      "changes": "A Lean-checked reduction means every later lemma can assume n is prime; failure would show the skeleton's lemma statements are wrong.",
+      "created": "2026-12-05T17:49:18Z",
+      "depends_on": [],
+      "first_experiment": "State the scaling lemma for n and k*n in Solution/Reduction.lean with a sorry body and get the skeleton to compile.",
+      "id": "lean-reduce-to-primes",
+      "kind": "formalize",
+      "question": "Prove in Lean that if the equation 4/p = 1/x + 1/y + 1/z has a positive solution for every prime p, then Statement holds (a solution for n gives one for every multiple kn by scaling x, y, z by k).",
+      "status": "open",
+      "stop_condition": "Stop when the reduction lemma compiles with no sorry, or when a missing hypothesis in the statement of the lemma is identified.",
+      "title": "Lean: reduction to prime n",
+      "weight": 3.0
+    },
+    {
+      "changes": "Reduces the open set to n = 1 mod 4 inside Lean; a refuted closed form corrects the notes.",
+      "created": "2026-12-05T17:49:18Z",
+      "depends_on": [
+        "lean-reduce-to-primes"
+      ],
+      "first_experiment": "For n = 4k+3 check the identity 4/n = 1/(k+1) + 1/((k+1)n) + ... by exact arithmetic for k < 100 before stating it in Lean.",
+      "id": "lean-easy-classes",
+      "kind": "formalize",
+      "question": "Prove in Lean explicit decompositions of 4/n for all n >= 2 with n not congruent to 1 mod 4, using closed-form x, y, z.",
+      "status": "open",
+      "stop_condition": "Stop when the three classes are Lean-checked lemmas, or one closed form is refuted by a concrete n.",
+      "title": "Lean: classes n = 0, 2, 3 mod 4",
+      "weight": 2.0
+    },
+    {
+      "changes": "Regular structure in the minimal solutions suggests a new covering identity to test; no structure rules out simple polynomial families on these classes.",
+      "created": "2026-12-05T17:49:18Z",
+      "depends_on": [],
+      "first_experiment": "Write an exact integer search (no floating point) for all solutions with x <= p for the first 200 such primes and record the output.",
+      "id": "compute-hard-classes",
+      "kind": "compute",
+      "question": "For primes p < 10^7 in the classes 1, 121, 169, 289, 361, 529 mod 840, what is the distribution of the smallest x and of Type I versus Type II solutions?",
+      "status": "open",
+      "stop_condition": "Stop after the range is exhausted or six hours of compute, whichever comes first.",
+      "title": "Exact search on the six hard classes mod 840",
+      "weight": 2.0
+    },
+    {
+      "changes": "A failure kills the identity before any Lean effort; survival justifies stating it as a Lean lemma.",
+      "created": "2026-12-05T17:49:18Z",
+      "depends_on": [
+        "lit-known-coverage"
+      ],
+      "first_experiment": "Evaluate the identity exactly for the first 10^5 members of the class and report the first failure.",
+      "id": "falsify-new-identity",
+      "kind": "falsify",
+      "question": "Does a proposed polynomial identity claimed to cover one of the six classes mod 840 hold for every n in that class, or only for a proper subclass?",
+      "status": "open",
+      "stop_condition": "Stop at the first failing n, or after 10^5 members with no failure.",
+      "title": "Attack any proposed new covering identity",
+      "weight": 1.0
+    }
+  ]
+}

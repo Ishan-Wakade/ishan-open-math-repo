@@ -1,0 +1,17 @@
+{
+  "audit_sha256": "e1dcdd3f66100a4a4a7e9eec1395d909692ebc391ed884b9e51e7650dc82aa40",
+  "auditor": "harness author (fixture)",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "sanity_sha256": "ae5fc9ec4dd5cedb9c7ac1998b39c473e0a3a45a8f83e9b0172ddb9cae15455e",
+  "schema": 1,
+  "sealed_at": "2026-12-05T17:22:10Z",
+  "slug": "demo-primes",
+  "statement_sha256": "a34e98ec1e5f9d6c6a08f2ce287c41a9888d2962947dbdfe4cdaf83c5c57e21c",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "tripwire": {
+    "checked": 20,
+    "seconds": 72.9,
+    "status": "clear",
+    "tripped": []
+  }
+}

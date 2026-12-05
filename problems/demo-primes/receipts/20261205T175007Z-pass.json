@@ -1,0 +1,64 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "errors": [],
+  "gate_sha256": "9aa33d16c0da41244e83b146788109e52db387d253a963e0e6cf25d570dd86b6",
+  "git_commit": null,
+  "git_dirty": true,
+  "host": {
+    "ci": false,
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "run_url": null
+  },
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "outcome": "proved",
+  "ran_at": "2026-12-05T17:49:18Z",
+  "schema": 1,
+  "seal_sha256": "e69400dba0c883de6295e09b13644fd544c4a5e70ced680e0862c93bad099e24",
+  "slug": "demo-primes",
+  "solution": {
+    "files": {
+      "OpenMath/DemoPrimes/Solution.lean": "9120b0f7bc2fad780db5bb32b61cad7582aff7a9008d755465c3b042f59bcf2b"
+    },
+    "tree_sha256": "e97b06a05c63708c999dd757672f97ff6d6753ba65c6f203abece97ad4f3caaa"
+  },
+  "statement_sha256": "a34e98ec1e5f9d6c6a08f2ce287c41a9888d2962947dbdfe4cdaf83c5c57e21c",
+  "steps": {
+    "build": {
+      "exit": 0,
+      "seconds": 14.6
+    },
+    "checker": {
+      "exit": 0,
+      "seconds": 5.8
+    },
+    "kernel_replay": {
+      "crashes": 0,
+      "exit": 0,
+      "modules": [
+        "OpenMath.DemoPrimes.Statement",
+        "OpenMath.DemoPrimes.Sanity",
+        "OpenMath.DemoPrimes.Solution"
+      ],
+      "seconds": 25.5
+    },
+    "scan": {
+      "violations": []
+    },
+    "second_kernel": {
+      "declarations": 3321,
+      "exit": 0,
+      "seconds": 3.1
+    }
+  },
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "verdict": "pass"
+}

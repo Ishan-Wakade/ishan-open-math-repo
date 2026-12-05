@@ -1,0 +1,32 @@
+ishan-open-math-repo
+Copyright 2026 the repository owner. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains copies of, and work derived from, the following projects. Each copy under
+upstream/ keeps its own LICENSE and NOTICE files, which continue to govern that material.
+
+1. erdos-99, by Cinna Davis and contributors
+   https://github.com/1337isnot1337/erdos-99 at commit e5ca7c87d9d48bb0ccc9a7ff820f5ce2fefc6902
+   Apache License 2.0. Copied to upstream/erdos-99 (harness documents, scripts and tools only; the
+   mathematical research corpus is not copied). Its coordination and handoff design is credited
+   there to CrocSwap/integer-mult-bounds (Douglas Colkitt), Apache License 2.0.
+   Ideas adapted in omh/: bounded one-session contributions, task cards with a first experiment and
+   stop condition, the weighted task picker with producer and reviewer slots, the rule against
+   repeating a failed approach without a changed hypothesis, deliberately failing draft checkers.
+
+2. Big O Speedrun verifier, by the bigospeedrun maintainers (copied from the fork 1337isnot1337/verifier)
+   https://github.com/bigospeedrun/verifier via https://github.com/1337isnot1337/verifier
+   at commit 1e009d7adeb43a1ddffe8b8148be4bebba69e720
+   Apache License 2.0. Copied to upstream/bigospeedrun-verifier (submissions are not copied). It
+   includes trusted challenge statements by OpenAI and Anthropic under their own notices.
+   Ideas adapted in omh/: a verifier-owned statement pinned by hash, a clean rebuild from source,
+   the three-axiom allow-list, receipts, the 20/55/25 session budget, the comment-stripping scanner.
+
+3. solved-conjectures, by Cinna Davis
+   https://github.com/1337isnot1337/solved-conjectures at commit f80374b50ee926c3324ab5b2e51ea6b87f142292
+   MIT License. Copied to upstream/solved-conjectures (agent instructions and Lean verification
+   scripts only; results are not copied).
+   Ideas adapted in omh/: the eligibility and prior-art gate, the significance policy, the
+   environment-level axiom audit, kernel replay after the build.
+
+The Lean statement of the Erdős–Straus conjecture in lean/OpenMath/ErdosStraus was written for this
+repository. Mathlib (Apache License 2.0) is a build dependency and is not redistributed here.

@@ -1,0 +1,39 @@
+{
+  "attack_ideas": [
+    "Polynomial identities covering residue classes of primes (Mordell-style), searching for families that cover the six classes mod 840",
+    "Type I / Type II decomposition structure from Elsholtz-Tao",
+    "Formalize known coverage results as Lean lemmas to shrink the open set of n"
+  ],
+  "created": "2026-12-05T17:36:32Z",
+  "informal_statement": "For every integer n >= 2 there are positive integers x, y, z, not necessarily distinct, with 4/n = 1/x + 1/y + 1/z.",
+  "kind": "open",
+  "lean_name": "ErdosStraus",
+  "prior_art": {
+    "checked_at": "2026-12-05",
+    "not_searched": [
+      "MathOverflow",
+      "zbMATH",
+      "MathSciNet",
+      "Lean Zulip",
+      "primary sources (Mordell ch. 30, Elsholtz-Tao) were not opened"
+    ],
+    "notes": "No accepted or formally verified proof or disproof found. Verified computationally for n <= 10^18 (arXiv:2509.00128). Claimed solution arXiv:2602.11774 (Bradford, Feb 2026) is an unrefereed outline, reported second-hand to leave the covering step for primes open; not read in full. Partial results: Mordell (n not 1, 121, 169, 289, 361, 529 mod 840), Vaughan and arXiv:2611.14167 on the exceptional set, Elsholtz-Tao on solution counts. formal-conjectures tags it 'research open'.",
+    "venues": [
+      "erdosproblems.com/242 (page text; status badge and comment threads not readable)",
+      "arXiv abstract pages",
+      "google-deepmind/formal-conjectures ErdosProblems/242.lean",
+      "Wikipedia",
+      "general web search"
+    ]
+  },
+  "schema": 1,
+  "significance": "One of the best-known open problems on Egyptian fractions, open since 1948. A proof or a counterexample would be a major result. A counterexample is a single integer n, and every residue-class reduction is a checkable finite identity, which suits exact computation and Lean.",
+  "slug": "erdos-straus",
+  "source": {
+    "citation": "P. Erdős and E. G. Straus (1948); P. Erdős, Mat. Lapok 1 (1950). Standard form as in the Wikipedia article 'Erdős–Straus conjecture' and Mordell, Diophantine Equations, ch. 30.",
+    "statement_ref": "Erdős problem #242 (non-distinct variant, n >= 2)",
+    "url": "https://www.erdosproblems.com/242"
+  },
+  "title": "Erdős–Straus conjecture",
+  "variant_note": "erdosproblems.com #242 and Google DeepMind's formal-conjectures state the variant with n > 2 and distinct x < y < z. That variant implies this statement (machine-checked by the auditor). The converse rests on a classical argument that was not machine-checked here, so a proof of this statement transfers to the #242 wording only together with that extra lemma."
+}
